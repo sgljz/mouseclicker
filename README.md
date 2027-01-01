@@ -51,7 +51,9 @@ build.cmd
 
 脚本会编译 release 并把主程序、控制台自检版拷回项目目录，输出 `鼠标连点器-Rust.exe` 与 `鼠标连点器-Rust-自检.exe`。
 
-> 若使用 GNU 工具链且项目路径含中文，请将 `CARGO_TARGET_DIR` 设为纯 ASCII 目录：`dlltool.exe` 无法正确处理中文路径下的导入库生成。`build.cmd` 已默认指向依赖目录下的英文构建目录。
+`build.cmd` 默认使用系统 PATH 中的 `cargo` 与 `windres`；也可设置环境变量 `WB_DEPEND` 指向自定义工具链根目录（内含 `rustup\`、`cargo\`、`tools\msys2-binutils\`），脚本会据此配置 `RUSTUP_HOME`、`CARGO_HOME`、`PATH`，并将 `CARGO_TARGET_DIR` 默认设为该目录下的 `build\mouseclicker`。
+
+> 若使用 GNU 工具链且项目路径含中文，请将 `CARGO_TARGET_DIR` 设为纯 ASCII 目录：`dlltool.exe` 无法正确处理中文路径下的导入库生成。
 >
 > 若环境中没有 `windres`，`build.rs` 会告警并跳过图标 / 清单嵌入，程序仍可运行：运行时自动启用 DPI 感知、视觉样式、运行时图标，未提权时弹窗引导 `runas` 重启。
 

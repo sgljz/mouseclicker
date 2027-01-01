@@ -4,6 +4,7 @@ selftest.txt
 *.log
 *.tmp
 *.miora
+build.local.cmd
 /target/
 
 # 编译结果走 Release，不进仓库

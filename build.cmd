@@ -2,25 +2,25 @@
 chcp 65001 >nul
 rem =====================================================================
 rem  MouseClicker-Rust build script
-rem  Toolchain default: E:\Code\workbuddy\WorkbuddyDepend (override with WB_DEPEND)
+rem  Toolchain: system cargo/windres by default; set WB_DEPEND to a custom
+rem  toolchain root (containing rustup\, cargo\, tools\msys2-binutils\) to override
 rem  Outputs: main exe (icon + admin manifest) and console selftest exe
 rem =====================================================================
 setlocal
 cd /d "%~dp0"
 
-if not defined WB_DEPEND set "WB_DEPEND=%~dp0..\..\..\WorkbuddyDepend"
+if not defined WB_DEPEND goto :depend_ready
 for %%I in ("%WB_DEPEND%") do set "WB_DEPEND=%%~fI"
-
 set "RUSTUP_HOME=%WB_DEPEND%\rustup"
 set "CARGO_HOME=%WB_DEPEND%\cargo"
-rem GNU dlltool cannot handle non-ASCII paths; keep target dir at an ASCII path
-set "CARGO_TARGET_DIR=%WB_DEPEND%\build\mouseclicker"
+if not defined CARGO_TARGET_DIR set "CARGO_TARGET_DIR=%WB_DEPEND%\build\mouseclicker"
 set "TC=%RUSTUP_HOME%\toolchains\stable-x86_64-pc-windows-gnu"
 set "PATH=%CARGO_HOME%\bin;%WB_DEPEND%\tools\msys2-binutils\mingw64\bin;%TC%\bin;%TC%\lib\rustlib\x86_64-pc-windows-gnu\bin\self-contained;%PATH%"
+:depend_ready
 
 where cargo.exe >nul 2>nul
 if errorlevel 1 (
-    echo [ERROR] cargo not found under %WB_DEPEND%
+    echo [ERROR] cargo not found. Install Rust ^(stable, x86_64-pc-windows-gnu^) or set WB_DEPEND to a toolchain root.
     exit /b 1
 )
 
