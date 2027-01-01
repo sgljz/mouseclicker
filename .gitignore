@@ -1,0 +1,14 @@
+# 本机配置与运行时产物，不提交
+*.ini
+selftest.txt
+*.log
+*.tmp
+*.miora
+/target/
+
+# 编译结果走 Release，不进仓库
+*.exe
+鼠标连点器-Rust-v*/
+
+# 本地说明，不上传 GitHub
+项目说明.md

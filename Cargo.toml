@@ -1,0 +1,50 @@
+[package]
+name = "mouseclicker"
+version = "1.0.0"
+edition = "2021"
+description = "鼠标连点器-Rust：按住鼠标侧键自动左键连点（C# 版 Rust 重写）"
+build = "build.rs"
+
+[lib]
+name = "mouseclicker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "MouseClicker"
+path = "src/main.rs"
+test = false
+
+[[bin]]
+name = "MouseClickerSelftest"
+path = "src/bin/selftest.rs"
+test = false
+
+[dependencies]
+windows-sys = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Media",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_System_ApplicationInstallationAndServicing",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
