@@ -1,8 +1,8 @@
 [package]
 name = "mouseclicker"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
-description = "鼠标连点器-Rust：按住鼠标侧键自动左键连点（C# 版 Rust 重写）"
+description = "鼠标连点器：按住鼠标侧键自动左键连点"
 build = "build.rs"
 
 [lib]

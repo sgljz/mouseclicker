@@ -9,7 +9,7 @@ build.local.cmd
 
 # 编译结果走 Release，不进仓库
 *.exe
-鼠标连点器-Rust-v*/
+鼠标连点器-v*/
 
 # 本地说明，不上传 GitHub
 项目说明.md

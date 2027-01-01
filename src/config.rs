@@ -1,6 +1,6 @@
 //! 配置持久化：与 exe 同目录的 MouseClicker.ini（删掉即可恢复默认）。
 //!
-//! 键名、取值、解析规则、原子写入方式与原 C# 版完全一致，可直接复用已有配置文件。
+//! 键名、取值、解析规则与原子写入方式，可直接复用已有配置文件。
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -223,7 +223,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_existing_csharp_ini() {
+    fn parses_existing_legacy_ini() {
         let text = "# MouseClicker 鼠标连点器配置（删掉本文件即可恢复默认）\r\n\
                     # trigger: any=任一侧键 back=后退键(XBUTTON1) forward=前进键(XBUTTON2)\r\n\
                     startMod=0\r\nstartVk=119\r\nstopMod=0\r\nstopVk=121\r\n\

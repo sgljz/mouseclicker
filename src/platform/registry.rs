@@ -1,4 +1,4 @@
-//! 只读注册表字符串查询（等价于 C# 的 Registry.GetValue）。
+//! 只读注册表字符串查询。
 
 use std::ptr::null_mut;
 

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="1.0.0.0" name="MouseClicker.app" type="win32" />
+  <assemblyIdentity version="1.1.0.0" name="MouseClicker.app" type="win32" />
 
   <!-- 始终以管理员身份启动：低级鼠标钩子和 SendInput 注入只有在提权后才能
        作用于以管理员权限运行的游戏窗口 / 对战平台。正常由 UAC 自动提权；
-       万一未提权，程序内还有二次检测与引导重启（与原 C# 版一致）。 -->
+       万一未提权，程序内还有二次检测与引导重启。 -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
       <requestedPrivileges>

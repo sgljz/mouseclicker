@@ -46,7 +46,7 @@ impl MouseHook {
         let wake = unsafe { CreateEventW(std::ptr::null_mut(), 0, 0, std::ptr::null()) };
         WAKE_EVENT.store(wake as isize, SeqCst);
 
-        // 新实例重置状态（对应 C# 新建对象时各字段的初值）
+        // 新实例重置状态
         TRIGGER.store(SideTrigger::Any as u32, SeqCst);
         BLOCK.store(false, SeqCst);
         X1_DOWN.store(false, SeqCst);

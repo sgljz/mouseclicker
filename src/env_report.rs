@@ -1,5 +1,5 @@
 //! 运行环境检测：操作系统、位数、权限、DPI、钩子、热键。
-//! 原 C# 版的 .NET Framework 行改为 Rust 运行库说明。
+//! 运行库说明为 Rust 静态链接运行库。
 
 use crate::config::AppConfig;
 use crate::core::hook::MouseHook;
@@ -64,7 +64,7 @@ pub fn os_long() -> String {
 }
 
 pub fn runtime_long() -> String {
-    // Rust 目标为静态链接运行库（GNU 目标默认静态链接 libgcc/libstd），不依赖 .NET 或 VC 运行库
+    // Rust 目标为静态链接运行库（GNU 目标默认静态链接 libgcc/libstd），不依赖额外运行库
     "Rust 静态链接运行库（无外部运行库依赖）".to_string()
 }
 

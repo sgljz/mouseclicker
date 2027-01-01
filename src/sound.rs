@@ -1,6 +1,6 @@
 //! 提示音：现场合成三音小旋律，不依赖系统声音方案和外部文件。
 //! 启用 = 上行琶音 C5-E5-G5；停用 = 下行琶音 G5-E5-C5。
-//! 合成公式、采样率、包络与 WAV 头格式与原 C# 版 Tones 逐项一致。
+//! 合成公式、采样率、包络与 WAV 头格式固定。
 
 use std::sync::OnceLock;
 use windows_sys::Win32::Media::Audio::{PlaySoundW, SND_ASYNC, SND_MEMORY, SND_NODEFAULT};
@@ -114,7 +114,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn wav_layout_matches_csharp() {
+    fn wav_layout_matches_format() {
         let wav = start_wave();
         assert_eq!(&wav[0..4], b"RIFF");
         assert_eq!(&wav[8..12], b"WAVE");

@@ -1,6 +1,5 @@
 //! 运行环境窗口（模态）：展示环境检测项，可复制信息，Esc 或「关闭」退出。
-//! 对应原 C# 版 EnvForm；界面全部自绘（与原 WinForms 布局、配色、文案一致，
-//! 仅把“.NET Framework”行改为“运行库”说明）。
+//! 界面全部自绘，布局、配色、文案随窗口尺寸适配。
 
 use std::mem::size_of;
 use std::ptr::{null, null_mut};

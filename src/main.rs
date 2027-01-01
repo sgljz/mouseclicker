@@ -1,5 +1,5 @@
 //! 主程序入口（GUI）：单实例 → 提权检测与引导 → 主窗口消息循环。
-//! 亦支持 `--selftest`：附加到父进程控制台后执行自检（对应原 C# 版 Program.Main）。
+//! 亦支持 --selftest：附加到父进程控制台后执行自检。
 
 #![windows_subsystem = "windows"]
 
@@ -26,16 +26,16 @@ fn main() {
         None => {
             platform::message_box(
                 null_mut(),
-                "鼠标连点器-Rust 已经在运行了（请看托盘图标）。",
-                "鼠标连点器-Rust",
+                "鼠标连点器 已经在运行了（请看托盘图标）。",
+                "鼠标连点器",
                 MB_OK | MB_ICONINFORMATION,
             );
             return;
         }
     };
 
-    // 正常情况下应以管理员身份启动（原 C# 版由清单 requireAdministrator 触发 UAC）；
-    // 未提权时弹窗说明影响并提供一键 runas 重启（与 C# 版兜底逻辑一致）
+    // 正常情况下应以管理员身份启动（清单 requireAdministrator 触发 UAC）；
+    // 未提权时弹窗说明影响并提供一键 runas 重启
     if !platform::is_elevated() {
         let r = platform::message_box(
             null_mut(),
@@ -43,7 +43,7 @@ fn main() {
              游戏或对战平台若以管理员身份运行，侧键监听和点击注入都会失效。\n\n\
              是否立即以管理员身份重启？\n\
              （选「否」将以受限模式继续运行）",
-            "鼠标连点器-Rust - 需要提权",
+            "鼠标连点器 - 需要提权",
             MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON1,
         );
         if r == IDYES {
@@ -51,7 +51,7 @@ fn main() {
                 platform::message_box(
                     null_mut(),
                     "提权重启失败（可能取消了 UAC 确认），请手动右键以管理员身份运行。",
-                    "鼠标连点器-Rust",
+                    "鼠标连点器",
                     MB_OK | MB_ICONWARNING,
                 );
             }
@@ -86,7 +86,7 @@ fn report_fatal(message: &str) {
             "程序发生未处理的异常，已写入日志：\n{}",
             crashlog::file_path().display()
         ),
-        "鼠标连点器-Rust",
+        "鼠标连点器",
         MB_OK | MB_ICONERROR,
     );
 }

@@ -10,7 +10,7 @@ use crate::{env_report, platform};
 pub fn run() {
     let out = |s: &str| platform::console_write(&format!("{s}\n"));
 
-    out("== 鼠标连点器-Rust 自检 ==");
+    out("== 鼠标连点器 自检 ==");
     out(&format!("操作系统 : {}", env_report::os_long()));
     out(&format!("系统/进程: {}", env_report::arch_long()));
     out(&format!("运行库   : {}", env_report::runtime_long()));

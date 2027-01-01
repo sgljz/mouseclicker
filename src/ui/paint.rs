@@ -1,5 +1,5 @@
-//! 绘制工具：GDI+ 圆角/椭圆（抗锯齿，对应 C# 的 GraphicsPath + SmoothingMode）
-//! 与 GDI 文本/字体（对应 C# 的 TextRenderer.DrawText）。
+//! 绘制工具：GDI+ 圆角/椭圆/矩形（抗锯齿）。
+//! 与 GDI 文本 / 字体绘制。
 
 use std::ptr::null_mut;
 

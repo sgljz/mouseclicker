@@ -1,4 +1,4 @@
-//! 热键 / 侧键的展示文案（与原 C# 版 HotkeyText 一致）。
+//! 热键 / 侧键的展示文案。
 
 use crate::config::{SideTrigger, MOD_ALT, MOD_CONTROL, MOD_SHIFT};
 

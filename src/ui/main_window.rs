@@ -404,7 +404,7 @@ impl AppState {
             let x = (sw - w) / 2;
             let y = (sh - h) / 2;
 
-            let title = platform::wide("鼠标连点器-Rust");
+            let title = platform::wide("鼠标连点器");
             let hwnd = wm::CreateWindowExW(
                 0,
                 cls.as_ptr(),
@@ -608,7 +608,7 @@ impl AppState {
             nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
             nid.uCallbackMessage = WM_TRAY;
             nid.hIcon = self.hicon;
-            copy_wide_buf(&mut nid.szTip, "鼠标连点器-Rust：已停用");
+            copy_wide_buf(&mut nid.szTip, "鼠标连点器：已停用");
             if Shell_NotifyIconW(NIM_ADD, &nid) != 0 {
                 self.tray_added = true;
             }
@@ -718,7 +718,7 @@ impl AppState {
         }
         if !self.balloon_shown {
             self.balloon_shown = true;
-            self.tray_balloon("鼠标连点器-Rust", "已最小化到托盘，热键与侧键监听继续有效。");
+            self.tray_balloon("鼠标连点器", "已最小化到托盘，热键与侧键监听继续有效。");
         }
     }
 
@@ -797,7 +797,7 @@ impl AppState {
         self.register_both();
     }
 
-    /// 消息泵前置过滤：录制热键时截获键盘消息（对应 C# 的 IMessageFilter.PreFilterMessage）
+    /// 消息泵前置过滤：录制热键时截获键盘消息
     fn filter_message(&mut self, msg: &wm::MSG) -> bool {
         if !self.recording {
             return false;
@@ -1086,9 +1086,9 @@ impl AppState {
         };
 
         self.tray_set_tip(if running {
-            "鼠标连点器-Rust：已启用（按住侧键连点）"
+            "鼠标连点器：已启用（按住侧键连点）"
         } else {
-            "鼠标连点器-Rust：已停用"
+            "鼠标连点器：已停用"
         });
 
         self.refresh_status();
@@ -1386,7 +1386,7 @@ impl AppState {
             paint::draw_text(
                 hdc,
                 &mut r,
-                "鼠标连点器-Rust",
+                "鼠标连点器",
                 self.f_title,
                 pal::colorref(pal::TEXT),
                 paint::DT_LEFT | single,

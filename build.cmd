@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 rem =====================================================================
-rem  MouseClicker-Rust build script
+rem  MouseClicker build script
 rem  Toolchain: system cargo/windres by default; set WB_DEPEND to a custom
 rem  toolchain root (containing rustup\, cargo\, tools\msys2-binutils\) to override
 rem  Outputs: main exe (icon + admin manifest) and console selftest exe
@@ -24,15 +24,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [*] Building MouseClicker-Rust ...
+echo [*] Building MouseClicker ...
 cargo build --release --bin MouseClicker --bin MouseClickerSelftest
 if errorlevel 1 (
     echo [ERROR] build failed
     exit /b 1
 )
 
-copy /Y "%CARGO_TARGET_DIR%\release\MouseClicker.exe" "%~dp0鼠标连点器-Rust.exe" >nul
-copy /Y "%CARGO_TARGET_DIR%\release\MouseClickerSelftest.exe" "%~dp0鼠标连点器-Rust-自检.exe" >nul
+copy /Y "%CARGO_TARGET_DIR%\release\MouseClicker.exe" "%~dp0鼠标连点器.exe" >nul
+copy /Y "%CARGO_TARGET_DIR%\release\MouseClickerSelftest.exe" "%~dp0鼠标连点器-自检.exe" >nul
 
-echo [OK] 鼠标连点器-Rust.exe / 鼠标连点器-Rust-自检.exe
+echo [OK] 鼠标连点器.exe / 鼠标连点器-自检.exe
 endlocal
